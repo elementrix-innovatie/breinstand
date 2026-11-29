@@ -83,7 +83,7 @@ Breinstand lets a school turn off generative AI on pupils' managed Chromebooks: 
   ```
 - **storage:**
   ```
-  Reads the school's settings from managed storage (set by the admin in the Google Admin console) and keeps, locally, until when a lesson code has switched AI on.
+  Reads the school's settings from managed storage (set by the admin in the Google Admin console). Stores on the device only: until when a lesson code has switched AI on, and the times of wrong lesson codes, to stop guessing. Nothing is sent anywhere.
   ```
 - **alarms:**
   ```
