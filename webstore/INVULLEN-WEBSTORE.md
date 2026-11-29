@@ -45,12 +45,12 @@ De handleiding voor de beheerder staat op github.com/elementrix-innovatie/breins
 Breinstand is gratis en gemaakt door Elementrix Innovatie. Vragen? Mail naar ties@elementrix.nl.
 ```
 
-**Categorie:** Onderwijs (Education)
+**Categorie:** Education (Onderwijs)
 
 **Taal:** Nederlands
 
 **Afbeeldingen** (in deze map):
-- Pictogram van 128 × 128: komt uit het pakket (`extension/icons/128.png`).
+- Pictogram van 128 × 128 (*Store icon*): upload `extension/icons/128.png`. Het dashboard haalt dit niet zelf uit het pakket.
 - Schermafbeeldingen van 1280 × 800, in deze volgorde: `schermafbeelding-1.png` (brein aan, AI uit), `schermafbeelding-2.png` (de lescode),
   `schermafbeelding-4.png` (de lescode op het digibord) en `schermafbeelding-3.png` (de standen).
 - Kleine promotietegel van 440 × 280: `promotietegel-440x280.png`.
@@ -59,7 +59,7 @@ Breinstand is gratis en gemaakt door Elementrix Innovatie. Vragen? Mail naar tie
 
 **Supportadres:** ties@elementrix.nl
 
-## Tabblad "Privacy practices"
+## Tabblad "Privacy"
 
 **Single purpose description:**
 
@@ -101,7 +101,26 @@ https://www.elementrix.nl/privacy.html invullen.
 ## Tabblad "Distribution"
 
 - **Visibility:** Unlisted (niet-vermeld).
-- **Pricing:** Free.
+- Er is geen prijsveld: extensies in de Chrome Web Store zijn altijd gratis.
 - **Regions:** alle regio's (of alleen Nederland en België, als je dat liever hebt).
 
-Klik daarna op **Submit for review**.
+## Tabblad "Test instructions" (niet verplicht, wel handig)
+
+Plak dit in het veld voor de controleurs:
+
+```
+Breinstand is meant for school Chromebooks managed in the Google Admin console. The school sets its choice through
+chrome.storage.managed (see extension/schema.json). Without any policy the extension uses its safe default: AI off.
+No account or login is needed to test it.
+
+1. Install the extension and search https://www.google.com/search?q=volcano : the search lands on Google's own
+   "Web" results (udm=14), without AI Overviews.
+2. Open https://www.google.com/search?q=volcano&udm=50 (AI Mode): it also lands on the Web results.
+3. Open https://chatgpt.com : the page is blocked by a declarativeNetRequest rule.
+4. Click the extension icon: the pop-up explains that AI is off.
+
+Teacher mode and the lesson code need a policy from the admin; the guide in the source repository explains them:
+https://github.com/elementrix-innovatie/breinstand
+```
+
+Klik daarna rechtsboven op **Submit for review**.
