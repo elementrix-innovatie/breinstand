@@ -1,0 +1,587 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "requestDomains": [
+        "chatgpt.com",
+        "chat.openai.com",
+        "sora.com",
+        "ai.com",
+        "gemini.google.com",
+        "gemini.google",
+        "bard.google.com",
+        "aistudio.google.com",
+        "notebooklm.google.com",
+        "labs.google",
+        "copilot.microsoft.com",
+        "copilot.cloud.microsoft",
+        "claude.ai",
+        "perplexity.ai",
+        "poe.com",
+        "character.ai",
+        "meta.ai",
+        "chat.mistral.ai",
+        "chat.deepseek.com",
+        "grok.com",
+        "you.com",
+        "phind.com",
+        "pi.ai",
+        "duck.ai",
+        "chat.qwen.ai",
+        "kimi.com",
+        "deepai.org",
+        "quillbot.com",
+        "jasper.ai",
+        "copy.ai",
+        "writesonic.com",
+        "midjourney.com",
+        "leonardo.ai",
+        "ideogram.ai",
+        "gauthmath.com",
+        "lens.google.com",
+        "labs.google.com",
+        "illuminate.google.com",
+        "jules.google.com",
+        "makersuite.google.com",
+        "opal.withgoogle.com",
+        "stitch.withgoogle.com",
+        "lmarena.ai",
+        "openrouter.ai",
+        "chat.z.ai",
+        "t3.chat",
+        "blackbox.ai",
+        "chat.lmsys.org",
+        "search.brave.com"
+      ],
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame"
+      ]
+    }
+  },
+  {
+    "id": 2,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "requestDomains": [
+        "chatgpt-com.translate.goog",
+        "www-chatgpt-com.translate.goog",
+        "chat-openai-com.translate.goog",
+        "www-chat-openai-com.translate.goog",
+        "sora-com.translate.goog",
+        "www-sora-com.translate.goog",
+        "ai-com.translate.goog",
+        "www-ai-com.translate.goog",
+        "gemini-google-com.translate.goog",
+        "www-gemini-google-com.translate.goog",
+        "gemini-google.translate.goog",
+        "www-gemini-google.translate.goog",
+        "bard-google-com.translate.goog",
+        "www-bard-google-com.translate.goog",
+        "aistudio-google-com.translate.goog",
+        "www-aistudio-google-com.translate.goog",
+        "notebooklm-google-com.translate.goog",
+        "www-notebooklm-google-com.translate.goog",
+        "labs-google.translate.goog",
+        "www-labs-google.translate.goog",
+        "copilot-microsoft-com.translate.goog",
+        "www-copilot-microsoft-com.translate.goog",
+        "copilot-cloud-microsoft.translate.goog",
+        "www-copilot-cloud-microsoft.translate.goog",
+        "claude-ai.translate.goog",
+        "www-claude-ai.translate.goog",
+        "perplexity-ai.translate.goog",
+        "www-perplexity-ai.translate.goog",
+        "poe-com.translate.goog",
+        "www-poe-com.translate.goog",
+        "character-ai.translate.goog",
+        "www-character-ai.translate.goog",
+        "meta-ai.translate.goog",
+        "www-meta-ai.translate.goog",
+        "chat-mistral-ai.translate.goog",
+        "www-chat-mistral-ai.translate.goog",
+        "chat-deepseek-com.translate.goog",
+        "www-chat-deepseek-com.translate.goog",
+        "grok-com.translate.goog",
+        "www-grok-com.translate.goog",
+        "you-com.translate.goog",
+        "www-you-com.translate.goog",
+        "phind-com.translate.goog",
+        "www-phind-com.translate.goog",
+        "pi-ai.translate.goog",
+        "www-pi-ai.translate.goog",
+        "duck-ai.translate.goog",
+        "www-duck-ai.translate.goog",
+        "chat-qwen-ai.translate.goog",
+        "www-chat-qwen-ai.translate.goog",
+        "kimi-com.translate.goog",
+        "www-kimi-com.translate.goog",
+        "deepai-org.translate.goog",
+        "www-deepai-org.translate.goog",
+        "quillbot-com.translate.goog",
+        "www-quillbot-com.translate.goog",
+        "jasper-ai.translate.goog",
+        "www-jasper-ai.translate.goog",
+        "copy-ai.translate.goog",
+        "www-copy-ai.translate.goog",
+        "writesonic-com.translate.goog",
+        "www-writesonic-com.translate.goog",
+        "midjourney-com.translate.goog",
+        "www-midjourney-com.translate.goog",
+        "leonardo-ai.translate.goog",
+        "www-leonardo-ai.translate.goog",
+        "ideogram-ai.translate.goog",
+        "www-ideogram-ai.translate.goog",
+        "gauthmath-com.translate.goog",
+        "www-gauthmath-com.translate.goog",
+        "lens-google-com.translate.goog",
+        "www-lens-google-com.translate.goog",
+        "labs-google-com.translate.goog",
+        "www-labs-google-com.translate.goog",
+        "illuminate-google-com.translate.goog",
+        "www-illuminate-google-com.translate.goog",
+        "jules-google-com.translate.goog",
+        "www-jules-google-com.translate.goog",
+        "makersuite-google-com.translate.goog",
+        "www-makersuite-google-com.translate.goog",
+        "opal-withgoogle-com.translate.goog",
+        "www-opal-withgoogle-com.translate.goog",
+        "stitch-withgoogle-com.translate.goog",
+        "www-stitch-withgoogle-com.translate.goog",
+        "lmarena-ai.translate.goog",
+        "www-lmarena-ai.translate.goog",
+        "openrouter-ai.translate.goog",
+        "www-openrouter-ai.translate.goog",
+        "chat-z-ai.translate.goog",
+        "www-chat-z-ai.translate.goog",
+        "t3-chat.translate.goog",
+        "www-t3-chat.translate.goog",
+        "blackbox-ai.translate.goog",
+        "www-blackbox-ai.translate.goog",
+        "chat-lmsys-org.translate.goog",
+        "www-chat-lmsys-org.translate.goog",
+        "search-brave-com.translate.goog",
+        "www-search-brave-com.translate.goog"
+      ],
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame"
+      ]
+    }
+  },
+  {
+    "id": 3,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "https://noai.duckduckgo.com/\\2"
+      }
+    },
+    "condition": {
+      "regexFilter": "^https://(www\\.)?duckduckgo\\.com/(\\?.*)?$",
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 10,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||bing.com/chat",
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame"
+      ]
+    }
+  },
+  {
+    "id": 11,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||bing.com/copilotsearch",
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame"
+      ]
+    }
+  },
+  {
+    "id": 12,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||bing.com/images/create",
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame"
+      ]
+    }
+  },
+  {
+    "id": 13,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||huggingface.co/chat",
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame"
+      ]
+    }
+  },
+  {
+    "id": 14,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||x.com/i/grok",
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame"
+      ]
+    }
+  },
+  {
+    "id": 15,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||ecosia.org/chat",
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame"
+      ]
+    }
+  },
+  {
+    "id": 16,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||learning.google.com/experiments",
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame"
+      ]
+    }
+  },
+  {
+    "id": 17,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||scholar.google.*/scholar_labs",
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame"
+      ]
+    }
+  },
+  {
+    "id": 18,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||m365.cloud.microsoft/chat",
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame"
+      ]
+    }
+  },
+  {
+    "id": 19,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||bing.com/search",
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame"
+      ]
+    }
+  },
+  {
+    "id": 30,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||bing-com.translate.goog/chat",
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame"
+      ]
+    }
+  },
+  {
+    "id": 31,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||www-bing-com.translate.goog/chat",
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame"
+      ]
+    }
+  },
+  {
+    "id": 32,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||bing-com.translate.goog/copilotsearch",
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame"
+      ]
+    }
+  },
+  {
+    "id": 33,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||www-bing-com.translate.goog/copilotsearch",
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame"
+      ]
+    }
+  },
+  {
+    "id": 34,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||bing-com.translate.goog/images/create",
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame"
+      ]
+    }
+  },
+  {
+    "id": 35,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||www-bing-com.translate.goog/images/create",
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame"
+      ]
+    }
+  },
+  {
+    "id": 36,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||huggingface-co.translate.goog/chat",
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame"
+      ]
+    }
+  },
+  {
+    "id": 37,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||www-huggingface-co.translate.goog/chat",
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame"
+      ]
+    }
+  },
+  {
+    "id": 38,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||x-com.translate.goog/i/grok",
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame"
+      ]
+    }
+  },
+  {
+    "id": 39,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||www-x-com.translate.goog/i/grok",
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame"
+      ]
+    }
+  },
+  {
+    "id": 40,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||ecosia-org.translate.goog/chat",
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame"
+      ]
+    }
+  },
+  {
+    "id": 41,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||www-ecosia-org.translate.goog/chat",
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame"
+      ]
+    }
+  },
+  {
+    "id": 42,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||learning-google-com.translate.goog/experiments",
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame"
+      ]
+    }
+  },
+  {
+    "id": 43,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||www-learning-google-com.translate.goog/experiments",
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame"
+      ]
+    }
+  },
+  {
+    "id": 44,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||m365-cloud-microsoft.translate.goog/chat",
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame"
+      ]
+    }
+  },
+  {
+    "id": 45,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||www-m365-cloud-microsoft.translate.goog/chat",
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame"
+      ]
+    }
+  },
+  {
+    "id": 46,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||bing-com.translate.goog/search",
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame"
+      ]
+    }
+  },
+  {
+    "id": 47,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "||www-bing-com.translate.goog/search",
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame"
+      ]
+    }
+  }
+]

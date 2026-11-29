@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <title>Breinstand</title>
+  <style>
+    @font-face { font-family: Inter; font-weight: 400; src: url(fonts/Inter-Regular.woff2) format('woff2'); }
+    @font-face { font-family: Inter; font-weight: 600; src: url(fonts/Inter-SemiBold.woff2) format('woff2'); }
+    @font-face { font-family: 'Inter Display'; font-weight: 700; src: url(fonts/InterDisplay-Bold.woff2) format('woff2'); }
+    :root { --navy: #071A3D; --blauw: #1557FF; --muted: #52627A; --lijn: #C8D3E3; --papier: #F7F9FC; --rood: #A3261C; }
+    body { margin: 0; width: 320px; font: 400 14px/1.55 Inter, system-ui, sans-serif; color: var(--navy); background: var(--papier); }
+    main { padding: 20px 20px 16px; }
+    [hidden] { display: none !important; }
+    .label { margin: 0 0 10px; font-size: 12px; font-weight: 600; letter-spacing: .15em; text-transform: uppercase; color: var(--blauw); }
+    h1 { margin: 0 0 6px; font-size: 17px; font-weight: 600; line-height: 1.3; letter-spacing: -.01em; }
+    #tekst { margin: 0; color: var(--muted); }
+    .blok { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--lijn); }
+    .code { margin: 0; font: 700 34px/1.1 'Inter Display', Inter, system-ui, sans-serif; letter-spacing: .02em; font-variant-numeric: tabular-nums; }
+    .klein { margin: 4px 0 0; font-size: 12px; line-height: 1.45; color: var(--muted); }
+    label { display: block; margin-bottom: 6px; font-weight: 600; }
+    .rij { display: flex; gap: 8px; }
+    input { flex: 1; min-width: 0; height: 44px; padding: 0 10px; border: 1px solid var(--lijn); border-radius: 4px; background: #fff; color: var(--navy);
+      font: 600 18px Inter, system-ui, sans-serif; letter-spacing: .08em; font-variant-numeric: tabular-nums; }
+    button { height: 44px; padding: 0 14px; border: 0; border-radius: 4px; background: var(--blauw); color: #fff; font: 600 14px Inter, system-ui, sans-serif; cursor: pointer; }
+    button.tweede { background: transparent; color: var(--navy); border: 1px solid var(--lijn); }
+    button.breed { width: 100%; margin-top: 14px; }
+    input:focus-visible, button:focus-visible { outline: 2px solid var(--blauw); outline-offset: 2px; }
+    #melding { margin: 6px 0 0; font-size: 12px; color: var(--rood); }
+    footer { display: flex; gap: 10px; align-items: center; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--lijn); font-size: 12px; line-height: 1.45; color: var(--muted); }
+    footer svg { flex: none; width: 22px; height: 22px; }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="label">Breinstand</p>
+    <h1 id="kop"></h1>
+    <p id="tekst"></p>
+
+    <section id="leraar" class="blok" hidden>
+      <p class="label">Lescode</p>
+      <p id="code" class="code"></p>
+      <p id="wisselt" class="klein"></p>
+      <button type="button" id="bord" class="breed">Toon op het bord</button>
+    </section>
+
+    <form id="invoer" class="blok" hidden>
+      <label for="veld">Lescode van je leraar</label>
+      <div class="rij">
+        <input id="veld" inputmode="numeric" autocomplete="off" maxlength="7" aria-describedby="melding">
+        <button type="submit">AI aanzetten</button>
+      </div>
+      <p id="melding" role="status"></p>
+    </form>
+
+    <div id="stoppen" class="blok" hidden>
+      <button type="button" class="tweede">AI nu weer uitzetten</button>
+    </div>
+
+    <div class="blok" id="test" hidden>
+      <button type="button" class="tweede">Testinstellingen</button>
+      <p class="klein">Alleen zichtbaar in een testinstallatie.</p>
+    </div>
+
+    <footer>
+      <svg viewBox="0 0 224 224" aria-hidden="true"><rect width="103" height="103" fill="#071A3D"/><path d="M121 0V103H224Z" fill="#1557FF"/><path d="M0 121H103V224C46.112 224 0 177.888 0 121Z" fill="#071A3D"/><g fill="#071A3D"><rect x="121" y="121" width="22" height="103"/><rect x="161.5" y="121" width="22" height="103"/><rect x="202" y="121" width="22" height="103"/></g></svg>
+      <span>Gratis gemaakt door Elementrix Innovatie. Deze extensie leest geen pagina's en verstuurt niets.</span>
+    </footer>
+  </main>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

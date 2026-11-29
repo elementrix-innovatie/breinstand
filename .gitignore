@@ -1,0 +1,11 @@
+node_modules/
+test/uitvoer/
+*.pem
+*.crx
+dist/
+extension/_metadata/
+# Made again by webstore/bron/popups.mjs and LEESMIJ step 2
+webstore/bron/pop-*.png
+webstore/bron/bord-1280.png
+webstore/bron/icoon.png
+webstore/bron/*.woff2

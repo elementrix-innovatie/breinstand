@@ -1,0 +1,16 @@
+@font-face { font-family: Inter; font-weight: 400; src: url(Inter-Regular.woff2) format('woff2'); }
+@font-face { font-family: Inter; font-weight: 600; src: url(Inter-SemiBold.woff2) format('woff2'); }
+@font-face { font-family: 'Inter Display'; font-weight: 700; src: url(InterDisplay-Bold.woff2) format('woff2'); }
+html, body { margin: 0; }
+body { width: 1280px; height: 800px; overflow: hidden; background: #071A3D; color: #fff; font-family: Inter, sans-serif; position: relative; }
+.label { margin: 0 0 20px; font-size: 14px; font-weight: 600; letter-spacing: .15em; text-transform: uppercase; color: #C8D3E3; }
+h1 { margin: 0; font-family: 'Inter Display', Inter, sans-serif; font-weight: 700; letter-spacing: -.035em; line-height: 1.04; font-size: 64px; }
+h1 em { font-style: normal; color: #1557FF; display: block; }
+ul { margin: 36px 0 0; padding: 0; list-style: none; }
+li { position: relative; margin: 0 0 16px; padding-left: 28px; font-size: 22px; line-height: 1.4; color: #F7F9FC; }
+li::before { content: ''; position: absolute; left: 0; top: 12px; width: 12px; height: 3px; background: #1557FF; }
+.tekst { position: absolute; left: 88px; top: 120px; width: 600px; }
+.popup { position: absolute; border-radius: 6px; box-shadow: 0 0 0 1px rgba(200,211,227,.35); }
+.voet { position: absolute; left: 88px; bottom: 56px; font-size: 16px; color: #C8D3E3; }
+.voet strong { color: #fff; font-weight: 600; }
+.driehoek { position: absolute; top: 0; right: 0; width: 300px; height: 300px; background: rgba(200,211,227,.06); clip-path: polygon(0 0,100% 0,100% 100%); }

@@ -1,0 +1,4 @@
+/* Hides links to Google's AI Mode. Matches on the link target, not on Google's class names, so it survives restyling. */
+a[href*="udm=50"] {
+  display: none !important;
+}

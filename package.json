@@ -1,0 +1,10 @@
+{
+  "name": "breinstand",
+  "private": true,
+  "license": "EUPL-1.2",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "browser": "node test/browser.mjs"
+  }
+}

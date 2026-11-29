@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Breinstand testen</title>
+  <style>
+    @font-face { font-family: Inter; font-weight: 400; src: url(fonts/Inter-Regular.woff2) format('woff2'); }
+    @font-face { font-family: Inter; font-weight: 600; src: url(fonts/Inter-SemiBold.woff2) format('woff2'); }
+    :root { --navy: #071A3D; --blauw: #1557FF; --muted: #52627A; --lijn: #C8D3E3; --papier: #F7F9FC; --rood: #A3261C; }
+    body { margin: 0; font: 400 15px/1.55 Inter, system-ui, sans-serif; color: var(--navy); background: var(--papier); }
+    main { max-width: 640px; margin: 0 auto; padding: 40px 24px 64px; }
+    [hidden] { display: none !important; }
+    .label { margin: 0 0 10px; font-size: 12px; font-weight: 600; letter-spacing: .15em; text-transform: uppercase; color: var(--blauw); }
+    h1 { margin: 0 0 8px; font-size: 26px; line-height: 1.2; letter-spacing: -.02em; }
+    h2 { margin: 32px 0 12px; font-size: 17px; }
+    p { margin: 0 0 12px; color: var(--muted); }
+    .let-op { padding: 12px 16px; border-left: 3px solid var(--blauw); background: #fff; color: var(--navy); }
+    fieldset { margin: 0 0 16px; padding: 0; border: 0; }
+    legend, label { display: block; margin-bottom: 6px; font-weight: 600; }
+    .keuzes { display: flex; flex-wrap: wrap; gap: 8px; }
+    .keuzes label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid var(--lijn); border-radius: 4px; background: #fff; font-weight: 400; cursor: pointer; }
+    .keuzes input { accent-color: var(--blauw); }
+    .rij { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+    input[type=text], input[type=number], input[type=time], select { box-sizing: border-box; width: 100%; height: 44px; padding: 0 12px; border: 1px solid var(--muted); border-radius: 4px; background: #fff; color: var(--navy); font: 400 15px Inter, system-ui, sans-serif; }
+    .veld { margin-bottom: 16px; }
+    .knoppen { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+    button { min-height: 44px; padding: 0 18px; border: 0; border-radius: 4px; background: var(--blauw); color: #fff; font: 600 15px Inter, system-ui, sans-serif; cursor: pointer; }
+    button.tweede { background: transparent; color: var(--navy); border: 1px solid var(--lijn); }
+    button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--blauw); outline-offset: 2px; }
+    #status { margin-top: 16px; padding: 12px 16px; border: 1px solid var(--lijn); border-radius: 4px; background: #fff; color: var(--navy); }
+    ul { margin: 0; padding-left: 20px; }
+    li { margin: 6px 0; }
+    a { color: var(--blauw); }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="label">Breinstand</p>
+    <h1>Testinstellingen</h1>
+    <p>Hier speel je de school na. Je kiest zelf of je leraar of leerling bent, welke stand geldt en welke lescode de school gebruikt.</p>
+    <p class="let-op" id="uitleg">Dit werkt alleen in een testinstallatie. Op een Chromebook van school komt de instelling uit de Google Admin-console, en dan doet deze pagina niets.</p>
+
+    <form id="formulier">
+      <fieldset>
+        <legend>Rol</legend>
+        <div class="keuzes">
+          <label><input type="radio" name="rol" value="leerling" checked> Leerling</label>
+          <label><input type="radio" name="rol" value="leraar"> Leraar</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Stand (voor leerlingen)</legend>
+        <div class="keuzes">
+          <label><input type="radio" name="stand" value="uit" checked> Uit</label>
+          <label><input type="radio" name="stand" value="begeleid"> Begeleid</label>
+          <label><input type="radio" name="stand" value="aan"> Aan</label>
+        </div>
+      </fieldset>
+
+      <div class="veld">
+        <label for="lescode">Geheime zin voor de lescode</label>
+        <input type="text" id="lescode" placeholder="Een eigen zin, bijvoorbeeld uit een boek in de klas" autocomplete="off">
+        <p>Minstens 16 tekens. De voorbeeldzin uit de handleiding werkt niet. Laat leeg om zonder lescode te testen. De code werkt alleen op schooldagen tussen 7.00 en 18.00 uur.</p>
+      </div>
+
+      <div class="keuzes" style="margin:-4px 0 16px">
+        <label><input type="checkbox" id="lescodeAltijd"> Lescode ook buiten schooltijd (alleen in deze test)</label>
+      </div>
+
+      <div class="veld">
+        <label for="lesduur">Lesduur in minuten</label>
+        <input type="number" id="lesduur" value="60" min="10" max="240">
+      </div>
+
+      <fieldset>
+        <legend>Lestijd (voor de stand begeleid)</legend>
+        <div class="rij">
+          <select id="dag" aria-label="Dag">
+            <option value="ma">maandag</option><option value="di">dinsdag</option><option value="wo">woensdag</option>
+            <option value="do">donderdag</option><option value="vr">vrijdag</option><option value="za">zaterdag</option><option value="zo">zondag</option>
+          </select>
+          <input type="time" id="van" aria-label="Van">
+          <input type="time" id="tot" aria-label="Tot">
+        </div>
+      </fieldset>
+
+      <div class="knoppen">
+        <button type="submit">Opslaan en toepassen</button>
+        <button type="button" class="tweede" id="wissen">Testinstellingen wissen</button>
+      </div>
+    </form>
+
+    <div id="status" role="status"></div>
+
+    <h2>Probeer dit</h2>
+    <ul>
+      <li><a href="https://www.google.nl/search?q=spreekbeurt+over+vulkanen" target="_blank">Zoek op Google naar een spreekbeurt over vulkanen</a></li>
+      <li><a href="https://www.google.nl/search?q=schrijf+een+spreekbeurt+over+vulkanen&amp;udm=50" target="_blank">Open de AI-modus van Google</a></li>
+      <li><a href="https://chatgpt.com/" target="_blank">Open ChatGPT</a></li>
+      <li><a href="https://duckduckgo.com/?q=vulkanen" target="_blank">Zoek op DuckDuckGo</a></li>
+    </ul>
+    <p>Klik daarna op het icoon van Breinstand. Als leraar zie je de lescode. Als leerling typ je die code in.</p>
+  </main>
+  <script type="module" src="test.js"></script>
+</body>
+</html>

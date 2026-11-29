@@ -1,0 +1,45 @@
+{
+  "type": "object",
+  "properties": {
+    "stand": {
+      "title": "Stand",
+      "description": "uit: geen AI (standaard). begeleid: alleen tijdens de lestijden. aan: AI zoals de diensten het leveren.",
+      "type": "string",
+      "enum": ["uit", "begeleid", "aan"]
+    },
+    "lestijden": {
+      "title": "Lestijden",
+      "description": "Alleen voor de stand begeleid.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "dag": { "type": "string", "enum": ["ma", "di", "wo", "do", "vr", "za", "zo"] },
+          "van": { "type": "string" },
+          "tot": { "type": "string" }
+        }
+      }
+    },
+    "rol": {
+      "title": "Rol",
+      "description": "leraar: AI niet geblokkeerd, en Breinstand toont de lescode. leerling (standaard): Breinstand vraagt om de lescode.",
+      "type": "string",
+      "enum": ["leerling", "leraar"]
+    },
+    "lescode": {
+      "title": "Geheime zin voor de lescode",
+      "description": "Dezelfde zin bij leraren en leerlingen, minstens 16 tekens. Zonder deze zin is er geen lescode.",
+      "type": "string"
+    },
+    "lesduur": {
+      "title": "Lesduur in minuten",
+      "description": "Hoe lang AI aan blijft na een lescode. Standaard 60, minimaal 10, maximaal 240.",
+      "type": "integer"
+    },
+    "tijdzone": {
+      "title": "Tijdzone van de school",
+      "description": "Standaard Europe/Amsterdam. Lestijden gelden in deze tijdzone, niet in die van de Chromebook.",
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Lescode · Breinstand</title>
+  <style>
+    @font-face { font-family: Inter; font-weight: 400; src: url(fonts/Inter-Regular.woff2) format('woff2'); }
+    @font-face { font-family: Inter; font-weight: 600; src: url(fonts/Inter-SemiBold.woff2) format('woff2'); }
+    @font-face { font-family: 'Inter Display'; font-weight: 700; src: url(fonts/InterDisplay-Bold.woff2) format('woff2'); }
+    /* The dark side of the Elementrix house style, as on innovatie.elementrix.nl: navy ground, white headings,
+       Off White text, Cool Grey labels and lines, Elementrix Blue only as an accent. */
+    :root { --navy: #071A3D; --blauw: #1557FF; --grijs: #C8D3E3; --papier: #F7F9FC; --lijn: rgba(200, 211, 227, .28); }
+    html, body { height: 100%; }
+    body { margin: 0; background: var(--navy); color: #fff; font: 400 18px/1.6 Inter, system-ui, sans-serif; }
+    [hidden] { display: none !important; }
+    main { box-sizing: border-box; min-height: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr auto;
+      gap: 0 clamp(24px, 4vw, 72px); padding: clamp(24px, 4vw, 64px) clamp(24px, 5vw, 88px); }
+    header { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .label { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .15em; text-transform: uppercase; color: var(--grijs); }
+    button { min-height: 44px; padding: 0 18px; border: 1px solid var(--lijn); border-radius: 4px; background: transparent; color: #fff;
+      font: 600 15px Inter, system-ui, sans-serif; cursor: pointer; transition: border-color .2s ease; }
+    button:hover { border-color: var(--grijs); }
+    button:focus-visible { outline: 2px solid var(--blauw); outline-offset: 2px; }
+    .inhoud { align-self: center; min-width: 0; padding: clamp(24px, 5vh, 56px) 0; container-type: inline-size; }
+    h1 { margin: 0; font: 700 clamp(28px, 3.4vw, 56px)/1.06 'Inter Display', Inter, system-ui, sans-serif; letter-spacing: -.035em; }
+    h1 em { display: block; font-style: normal; color: var(--blauw); }
+    .code { display: flex; gap: .32em; margin: clamp(20px, 4vh, 48px) 0 clamp(16px, 3vh, 32px);
+      font: 700 min(23cqi, 30vh, 300px)/.92 'Inter Display', Inter, system-ui, sans-serif; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+    /* Six digits and the gap are about 4 em wide, so 23cqi keeps the code inside its column at every screen size. */
+    .uitleg { max-width: 40ch; margin: 0; font-size: clamp(18px, 1.7vw, 26px); line-height: 1.5; color: var(--papier); }
+    .tijd { max-width: 560px; margin-top: clamp(20px, 4vh, 44px); }
+    .spoor { height: 3px; background: var(--lijn); }
+    .balk { height: 100%; background: var(--blauw); transform-origin: left; transition: transform 1s linear; }
+    #wisselt { margin: 10px 0 0; font-size: 15px; color: var(--grijs); font-variant-numeric: tabular-nums; }
+    figure { grid-column: 2; grid-row: 2; align-self: center; margin: 0; }
+    figure img { display: block; width: clamp(220px, 26vw, 480px); height: auto; }
+    footer { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; padding-top: 18px; border-top: 1px solid var(--lijn); font-size: 13px; color: var(--grijs); }
+    footer svg { flex: none; width: 24px; height: 24px; }
+    @media (max-width: 899px), (max-height: 519px) { figure { display: none; } main { grid-template-columns: minmax(0, 1fr); } }
+    @media (prefers-reduced-motion: reduce) { .balk, button { transition: none; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="label">Breinstand / Lescode</p>
+      <button type="button" id="volledig">Volledig scherm</button>
+    </header>
+
+    <section class="inhoud" id="leraar" hidden aria-labelledby="titel">
+      <h1 id="titel">Zet AI aan voor deze les.<em>Typ deze code in Breinstand.</em></h1>
+      <p class="code" id="code" aria-live="polite"><span id="code-a"></span><span id="code-b"></span></p>
+      <p class="uitleg">Klik bovenaan in Chrome op het icoon van Breinstand en typ de code. AI staat dan <span id="duur">60 minuten</span> aan. Daarna gaat AI vanzelf weer uit.</p>
+      <div class="tijd">
+        <div class="spoor"><div class="balk" id="balk"></div></div>
+        <p id="wisselt"></p>
+      </div>
+    </section>
+
+    <section class="inhoud" id="anders" hidden aria-labelledby="anders-titel">
+      <h1 id="anders-titel">Hier staat geen lescode.<em>Deze pagina is voor leraren.</em></h1>
+      <p class="uitleg" style="margin-top:24px">De lescode staat hier alleen als de school je als leraar heeft ingesteld in Breinstand, met een lescode voor de leerlingen.</p>
+    </section>
+
+    <figure id="beeld" hidden><img src="beeld/schakelaar-aan.webp" width="720" height="720" alt=""></figure>
+
+    <footer>
+      <svg viewBox="0 0 224 224" aria-hidden="true"><rect width="103" height="103" fill="#fff"/><path d="M121 0V103H224Z" fill="#1557FF"/><path d="M0 121H103V224C46.112 224 0 177.888 0 121Z" fill="#fff"/><g fill="#fff"><rect x="121" y="121" width="22" height="103"/><rect x="161.5" y="121" width="22" height="103"/><rect x="202" y="121" width="22" height="103"/></g></svg>
+      <span>Breinstand is gratis gemaakt door Elementrix Innovatie. Breinstand leest geen pagina's en verstuurt niets.</span>
+    </footer>
+  </main>
+  <script type="module" src="bord.js"></script>
+</body>
+</html>
