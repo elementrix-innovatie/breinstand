@@ -40,7 +40,7 @@ Wat het niet doet
 Breinstand werkt op de Chromebooks van school. Het werkt niet op een telefoon of op een computer thuis. AI die in andere apps zit, houdt het niet tegen.
 
 Handleiding
-De handleiding voor de beheerder krijg je na aanmelding op innovatie.elementrix.nl/breinstand.
+De handleiding voor de beheerder staat op github.com/elementrix-innovatie/breinstand. Daar staat ook de volledige code.
 
 Breinstand is gratis en gemaakt door Elementrix Innovatie. Vragen? Mail naar ties@elementrix.nl.
 ```
@@ -55,7 +55,7 @@ Breinstand is gratis en gemaakt door Elementrix Innovatie. Vragen? Mail naar tie
   `schermafbeelding-4.png` (de lescode op het digibord) en `schermafbeelding-3.png` (de standen).
 - Kleine promotietegel van 440 × 280: `promotietegel-440x280.png`.
 
-**Website:** https://innovatie.elementrix.nl/breinstand/ (pas invullen als de site live is)
+**Website:** https://github.com/elementrix-innovatie/breinstand (de handleiding en de code; de website van Elementrix komt later)
 
 **Supportadres:** ties@elementrix.nl
 
