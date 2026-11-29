@@ -95,8 +95,8 @@ Breinstand lets a school turn off generative AI on pupils' managed Chromebooks: 
 **Data usage:** vink niets aan. Breinstand verzamelt geen van de genoemde gegevens. Vink de drie verklaringen onderaan aan
 (geen verkoop aan derden, geen gebruik buiten het doel, geen gebruik voor kredietwaardigheid).
 
-**Privacy policy URL:** niet nodig, want Breinstand verzamelt geen gebruikersgegevens. Als de site live is, kun je
-https://www.elementrix.nl/privacy.html invullen.
+**Privacy policy URL:** https://github.com/elementrix-innovatie/breinstand/blob/main/PRIVACY.md
+(Breinstand verzamelt geen gegevens; deze verklaring zegt dat. Als de website live is, kan dit ook naar de privacypagina daar.)
 
 ## Tabblad "Distribution"
 
