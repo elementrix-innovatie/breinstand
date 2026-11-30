@@ -81,10 +81,14 @@ Tien bevindingen, allemaal opgelost of zo ver mogelijk beperkt in 0.9.0. De omwe
 - **Opgelost in de code:** voorbeeldzinnen werken niet als lescode; `ipv4`/`ipv6.google.com`, de vertaalproxy en een punt achter de host zijn geblokkeerd; LMArena, OpenRouter, Z.ai, T3 Chat, Blackbox, LMSYS, Copilot in Microsoft 365, Bing Zoeken en Brave Search staan op de lijst.
 - **Opgelost op de website:** formules in de CSV-export, nieuws pas na bevestiging per mail (`nieuws_bevestigd`), en een geheim zout voor de IP-hash.
 
+## In de Chrome Web Store
+
+Gepubliceerd op 30 november 2026, niet-vermeld, versie 0.9.0. ID: `jdmgmmihbnijceokdbjjpjpkpghblaae`. Link: https://chromewebstore.google.com/detail/jdmgmmihbnijceokdbjjpjpkpghblaae
+Het pakket dat Google uitlevert is op die dag vergeleken met `dist/breinstand-0.9.0.zip`: gelijk, op het door Google toegevoegde `update_url` na.
+
 ## Nog open
 
-- Uitgeversaccount in de Chrome Web Store voor Elementrix, met domeinverificatie van elementrix.nl.
-- Een licentie voor de openbare code.
+- De *Officiële URL* (elementrix.nl) bij het item in de Chrome Web Store, zodra de website live is.
 - Testen op een echte beheerde Chromebook: geforceerde installatie, beleid per organisatie-eenheid en de instellingen uit stap 2 van de handleiding.
 - Nederlandse namen in de Admin-console (29 november 2026 nagelopen in de Nederlandse helpartikels van Google en de Nederlandse whitepaper over extensies). Bevestigd: de menupaden, *Installatiebeleid*, *Afgedwongen installeren*, *Toestaan/blokkeren*, *Standaardbeleid voor generatieve AI*, *Instellingen voor lokaal basismodel*, *Ontwikkelaarsmodus voor pagina Extensies*, *Ontwikkelaarstools*, *Incognitomodus*, *Gastmodus voor de browser*, *Generatieve AI* in het menu, *Gemini-app*, *Gemini Notebook* en Colab bij *Aanvullende Google-services*. Niet letterlijk gevonden, dus nalopen bij de testschool: de knop om toe te voegen via ID, de optie met vastzetten op de werkbalk, het veld *Policy for extensions*, *Chrome-suggesties*, *Gemini in Classroom*, *Gemini voor Workspace*, *Linux* en *Google Play*.
 - Testen of de leraarsmodus ook werkt in Chrome op een Windows-laptop of Mac met het schoolaccount (beleid voor ingelogde gebruikers in Chrome).

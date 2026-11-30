@@ -19,7 +19,7 @@ AI zit op drie plekken. Een extensie kan alleen de eerste plek tegenhouden. De a
 ## Stap 1: Breinstand installeren (2 minuten)
 
 1. Ga in de Google Admin-console naar **Apparaten → Chrome → Apps en extensies → Gebruikers en browsers**. Kies links de organisatie-eenheid van de leerlingen.
-2. Klik rechtsonder op het gele plusje en kies om een extensie toe te voegen via haar ID (in het Engels: *Add Chrome app or extension by ID*). Plak de ID van Breinstand: `[volgt na publicatie]`. Laat de bron op *Chrome Web Store* staan en klik op *Opslaan*.
+2. Klik rechtsonder op het gele plusje en kies om een extensie toe te voegen via haar ID (in het Engels: *Add Chrome app or extension by ID*). Plak de ID van Breinstand: `jdmgmmihbnijceokdbjjpjpkpghblaae`. Laat de bron op *Chrome Web Store* staan en klik op *Opslaan*.
 3. Kies bij *Installatiebeleid* voor *Afgedwongen installeren*, in de versie die de extensie ook vastzet op de werkbalk van de browser (in het Engels: *Force install + pin to browser toolbar*). Dan kan een leerling haar niet uitzetten of verwijderen. Het icoon staat dan ook altijd bovenaan in Chrome, en dat hebben leerlingen nodig voor de lescode.
 
 Breinstand staat niet-vermeld in de Chrome Web Store. Via zoeken vind je het daar dus niet, maar met de ID werkt het altijd. Zonder verdere instelling staat AI uit. Dit werkt ook als de Chrome Web Store voor leerlingen uit staat, zoals SIVON adviseert. Google houdt Breinstand daarna zelf bijgewerkt.
