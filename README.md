@@ -76,8 +76,8 @@ De lijst komt uit `components/policy/resources/templates/policy_definitions/Gene
 
 Tien bevindingen, allemaal opgelost of zo ver mogelijk beperkt in 0.9.0. De omwegen staan als vaste checks in `test/regels.test.mjs` en `test/browser.mjs`.
 
-- **De geheime zin is leesbaar via `chrome://policy`.** Het beleid van een leerling moet dezelfde zin bevatten als dat van de leraar, anders kan de extensie een code niet controleren. Met een code van zes cijfers en zonder server is dat niet helemaal te dichten. Beperkt met: `chrome://policy` blokkeren (handleiding, stap 4), een eigen zin per groep en wisselen per periode, en de lescode alleen op schooldagen tussen 7.00 en 18.00 uur.
-- **Een eigen extensie van een leerling** komt langs alle regels: Chrome past de regels van de ene extensie niet toe op een andere. Alleen de beheerder kan dit dichtzetten (ontwikkelaarsmodus en ontwikkelaarstools uit, handleiding stap 4).
+- **De geheime zin is leesbaar via `chrome://policy`.** Het beleid van een leerling moet dezelfde zin bevatten als dat van de leraar, anders kan de extensie een code niet controleren. Met een code van zes cijfers en zonder server is dat niet helemaal te dichten. Beperkt met: `chrome://policy` blokkeren (handleiding, Extra C), een eigen zin per groep en wisselen per periode, en de lescode alleen op schooldagen tussen 7.00 en 18.00 uur.
+- **Een eigen extensie van een leerling** komt langs alle regels: Chrome past de regels van de ene extensie niet toe op een andere. Alleen de beheerder kan dit dichtzetten (ontwikkelaarsmodus en ontwikkelaarstools uit, handleiding, Extra C).
 - **Opgelost in de code:** voorbeeldzinnen werken niet als lescode; `ipv4`/`ipv6.google.com`, de vertaalproxy en een punt achter de host zijn geblokkeerd; LMArena, OpenRouter, Z.ai, T3 Chat, Blackbox, LMSYS, Copilot in Microsoft 365, Bing Zoeken en Brave Search staan op de lijst.
 - **Opgelost op de website:** formules in de CSV-export, nieuws pas na bevestiging per mail (`nieuws_bevestigd`), en een geheim zout voor de IP-hash.
 
@@ -89,7 +89,7 @@ Het pakket dat Google uitlevert is op die dag vergeleken met `dist/breinstand-0.
 ## Nog open
 
 - De *Officiële URL* (elementrix.nl) bij het item in de Chrome Web Store, zodra de website live is.
-- Testen op een echte beheerde Chromebook: geforceerde installatie, beleid per organisatie-eenheid en de instellingen uit stap 2 van de handleiding.
+- Testen op een echte beheerde Chromebook: geforceerde installatie, beleid per organisatie-eenheid en de instellingen uit de handleiding (Basis en Extra A tot en met C).
 - Nederlandse namen in de Admin-console (29 november 2026 nagelopen in de Nederlandse helpartikels van Google en de Nederlandse whitepaper over extensies). Bevestigd: de menupaden, *Installatiebeleid*, *Afgedwongen installeren*, *Toestaan/blokkeren*, *Standaardbeleid voor generatieve AI*, *Instellingen voor lokaal basismodel*, *Ontwikkelaarsmodus voor pagina Extensies*, *Ontwikkelaarstools*, *Incognitomodus*, *Gastmodus voor de browser*, *Generatieve AI* in het menu, *Gemini-app*, *Gemini Notebook* en Colab bij *Aanvullende Google-services*. Niet letterlijk gevonden, dus nalopen bij de testschool: de knop om toe te voegen via ID, de optie met vastzetten op de werkbalk, het veld *Policy for extensions*, *Chrome-suggesties*, *Gemini in Classroom*, *Gemini voor Workspace*, *Linux* en *Google Play*.
 - Testen of de leraarsmodus ook werkt in Chrome op een Windows-laptop of Mac met het schoolaccount (beleid voor ingelogde gebruikers in Chrome).
 

@@ -34,7 +34,7 @@ Wat de school kiest
 - Leraren gebruiken AI altijd, zonder tijdslimiet.
 
 Privacy
-Breinstand leest geen pagina's, slaat niets op en verstuurt niets. Er is geen account en geen server. Elementrix ontvangt geen gegevens van leerlingen of leraren.
+Breinstand leest geen pagina's en verstuurt niets. Op de Chromebook zelf bewaart het alleen tot hoe laat AI aanstaat en wanneer iemand een foute code typte. Er is geen account en geen server. Elementrix ontvangt geen gegevens van leerlingen of leraren.
 
 Wat het niet doet
 Breinstand werkt op de Chromebooks van school. Het werkt niet op een telefoon of op een computer thuis. AI die in andere apps zit, houdt het niet tegen.
@@ -95,7 +95,7 @@ Breinstand lets a school turn off generative AI on pupils' managed Chromebooks: 
 **Data usage:** vink niets aan. Breinstand verzamelt geen van de genoemde gegevens. Vink de drie verklaringen onderaan aan
 (geen verkoop aan derden, geen gebruik buiten het doel, geen gebruik voor kredietwaardigheid).
 
-**Privacy policy URL:** https://github.com/elementrix-innovatie/breinstand/blob/main/PRIVACY.md
+**Privacy policy URL:** https://raw.githubusercontent.com/elementrix-innovatie/breinstand/main/PRIVACY.md
 (Breinstand verzamelt geen gegevens; deze verklaring zegt dat. Als de website live is, kan dit ook naar de privacypagina daar.)
 
 ## Tabblad "Distribution"
