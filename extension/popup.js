@@ -1,8 +1,23 @@
-import { aiUit, klokTijd, leesInstelling, lescodeWerktNu, LESCODE_VENSTER, ontgrendeld, uitleg } from './stand.js';
-import { huidigeCode } from './lescode.js';
+import { aiUit, klokTijd, leesInstelling, lescodeWerktNu, LESCODE_VENSTER, LESDUUR_KEUZES, STANDAARD_LESDUUR, ontgrendeld, uitleg } from './stand.js';
+import { codeTekst, huidigeCode } from './lescode.js';
 import { leesBeleid, testinstallatie } from './toepassen.js';
 
 const element = (id) => document.getElementById(id);
+const duurveld = element('lesduur');
+let laatsteWeergave = 0;
+
+function stelDuurkeuzesIn(instelling) {
+  if (duurveld.dataset.maximum === String(instelling.lesduur)) return;
+  duurveld.dataset.maximum = instelling.lesduur;
+  const vorigeKeuze = Number(duurveld.value);
+  const toegelaten = LESDUUR_KEUZES.filter(duur => duur <= instelling.lesduur);
+  const opties = toegelaten.length ? toegelaten : [instelling.standaardLesduur];
+  const voorkeur = opties.includes(STANDAARD_LESDUUR) ? STANDAARD_LESDUUR : opties.at(-1);
+  duurveld.replaceChildren(...opties.map(duur => new Option(`${duur} minuten`, duur)));
+  duurveld.value = opties.includes(vorigeKeuze) ? vorigeKeuze : voorkeur;
+  duurveld.disabled = opties.length === 1;
+  element('lesduur-grens').textContent = `Je school staat maximaal ${instelling.lesduur} minuten toe.`;
+}
 
 async function lees() {
   const config = await leesBeleid(chrome);
@@ -16,7 +31,9 @@ async function lees() {
 }
 
 async function toon() {
+  const weergave = ++laatsteWeergave;
   const { config, ontgrendeldTot } = await lees();
+  if (weergave !== laatsteWeergave) return;
   const nu = new Date();
   const instelling = leesInstelling(config);
   const { kop, tekst } = uitleg(config, nu, ontgrendeldTot);
@@ -26,11 +43,16 @@ async function toon() {
   const leraar = instelling.rol === 'leraar' && Boolean(instelling.lescode);
   element('leraar').hidden = !leraar;
   if (leraar) {
-    const { code, wisselt } = await huidigeCode(instelling.lescode, nu);
-    element('code').textContent = `${code.slice(0, 3)} ${code.slice(3)}`;
+    stelDuurkeuzesIn(instelling);
+    const duur = Number(duurveld.value);
+    const { code, wisselt } = await huidigeCode(instelling.lescode, nu, LESDUUR_KEUZES.includes(duur) ? duur : null);
+    if (weergave !== laatsteWeergave) return;
+    element('code').textContent = codeTekst(code);
     element('wisselt').textContent = lescodeWerktNu(instelling, nu)
-      ? `Nieuwe code om ${klokTijd(wisselt, instelling.tijdzone)}. AI staat daarna ${instelling.lesduur} minuten aan op de Chromebook van elke leerling die de code typt.`
+      ? `Nieuwe code om ${klokTijd(wisselt, instelling.tijdzone)}. De tijd gaat in zodra een leerling de code invoert.`
       : `De lescode werkt alleen ${LESCODE_VENSTER.tekst}.`;
+  } else {
+    element('code').textContent = '';
   }
 
   const leerling = instelling.rol === 'leerling';
@@ -47,9 +69,15 @@ element('invoer').addEventListener('submit', async (gebeurtenis) => {
   await toon();
 });
 
-// The lesson code, large, on its own page for the digital board.
+duurveld.addEventListener('change', toon);
+
+// The board receives the chosen duration only. It reads the role and secret from school policy again.
 element('bord').addEventListener('click', async () => {
-  await chrome.tabs.create({ url: chrome.runtime.getURL('bord.html') });
+  if (!duurveld.value) return;
+  const duur = Number(duurveld.value);
+  const adres = new URL(chrome.runtime.getURL('bord.html'));
+  if (LESDUUR_KEUZES.includes(duur)) adres.hash = `duur=${duur}`;
+  await chrome.tabs.create({ url: adres.href });
   window.close();
 });
 

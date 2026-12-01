@@ -29,18 +29,18 @@ async function maak(naam, managed, local, invullen) {
   return code;
 }
 await maak('uit', {}, {});
-const code = await maak('leraar', { rol: 'leraar', lescode: geheim, lesduur: 60 }, {});
+const code = await maak('leraar', { rol: 'leraar', lescode: geheim, lesduur: 120 }, {});
 await maak('leerling', { lescode: geheim }, {}, code);
 await maak('open', { lescode: geheim }, { ontgrendeldTot: Date.now() + 47 * 60000 });
 // The board page as the teacher sees it, at the size of a Web Store screenshot.
 const bord = await browser.newPage({ viewport: { width: 1280, height: 800 } });
 await bord.clock.setFixedTime(DINSDAG);
-await bord.addInitScript((m) => { window.chrome = { storage: { managed: { get: async () => m }, local: { get: async () => ({}) } } }; }, { rol: 'leraar', lescode: geheim, lesduur: 60 });
-await bord.goto(basis.replace('popup.html', 'bord.html'));
+await bord.addInitScript((m) => { window.chrome = { storage: { managed: { get: async () => m }, local: { get: async () => ({}) } } }; }, { rol: 'leraar', lescode: geheim, lesduur: 120 });
+await bord.goto(basis.replace('popup.html', 'bord.html#duur=60'));
 await bord.locator('#code-b').filter({ hasText: /\d{3}/ }).waitFor();
 await bord.evaluate(() => document.fonts.ready);
 await bord.waitForTimeout(300);
 await bord.screenshot({ path: `${uit}/bord-1280.png` });
 await bord.close();
-console.log('code', code);
+console.log('Breinstand-schermafbeeldingen gemaakt.');
 await browser.close(); server.close();

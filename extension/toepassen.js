@@ -1,5 +1,5 @@
-import { aiUit, leesInstelling, lescodeWerktNu, LESCODE_VENSTER } from './stand.js';
-import { klopt } from './lescode.js';
+import { aiUit, leesInstelling, lescodeWerktNu, LESCODE_VENSTER, MAX_LESDUUR } from './stand.js';
+import { duurVanLescode } from './lescode.js';
 
 // zonder_ai: Google Search without AI Mode and AI Overviews. ai_diensten: AI websites and chatbots blocked, DuckDuckGo to its no-AI search.
 export const REGELSETS = ['zonder_ai', 'ai_diensten'];
@@ -58,7 +58,11 @@ async function leesLokaal(api) {
 // Both rule sets are on by default in the manifest, so AI is off even before this has run once.
 export async function pasToe(api, nu = new Date()) {
   const config = await leesBeleid(api);
-  const { ontgrendeldTot = 0 } = await leesLokaal(api);
+  let { ontgrendeldTot = 0 } = await leesLokaal(api);
+  if (Number(ontgrendeldTot) - nu.getTime() > MAX_LESDUUR * 60_000) {
+    await api.storage.local.remove('ontgrendeldTot');
+    ontgrendeldTot = 0;
+  }
   const uit = aiUit(config, nu, ontgrendeldTot);
 
   const actief = await api.declarativeNetRequest.getEnabledRulesets();
@@ -78,7 +82,7 @@ export async function pasToe(api, nu = new Date()) {
   return uit;
 }
 
-// A pupil types the teacher's lesson code. AI then stays on for the lesson length set by the school.
+// A pupil uses the duration in the code, within the limit set by the school.
 export async function ontgrendel(api, invoer, nu = new Date()) {
   const instelling = leesInstelling(await leesBeleid(api));
   if (instelling.rol === 'leraar' || !instelling.lescode) return { ok: false, melding: 'Je school heeft geen lescode ingesteld.' };
@@ -89,11 +93,12 @@ export async function ontgrendel(api, invoer, nu = new Date()) {
   const recent = (Array.isArray(fouten) ? fouten : []).filter((moment) => nu.getTime() - moment < WACHTTIJD_MS);
   if (recent.length >= MAX_POGINGEN) return { ok: false, melding: 'Te vaak een verkeerde code. Probeer het over 10 minuten opnieuw.' };
 
-  if (!(await klopt(instelling.lescode, invoer, nu))) {
+  const duur = await duurVanLescode(instelling.lescode, invoer, nu, instelling.lesduur, instelling.standaardLesduur);
+  if (duur === null) {
     await api.storage.local.set({ fouten: [...recent, nu.getTime()] });
     return { ok: false, melding: 'Deze code klopt niet. Kijk nog eens op het bord.' };
   }
-  await api.storage.local.set({ ontgrendeldTot: nu.getTime() + instelling.lesduur * 60 * 1000, fouten: [] });
+  await api.storage.local.set({ ontgrendeldTot: nu.getTime() + duur * 60 * 1000, fouten: [] });
   await pasToe(api, nu);
   return { ok: true };
 }

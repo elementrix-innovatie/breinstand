@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Breinstand: brein aan, AI uit op schoolchromebooks",
   "short_name": "Breinstand",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "description": "Zet generatieve AI uit op schoolchromebooks: de AI-modus en AI-overzichten in Google Zoeken en bekende AI-chatbots. Gratis.",
   "minimum_chrome_version": "120",
   "permissions": [

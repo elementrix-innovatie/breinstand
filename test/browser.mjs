@@ -182,28 +182,44 @@ try {
   await paneel.locator('#status').filter({ hasText: /./ }).waitFor({ timeout: 5000 });
   meld('test panel opens and can be used in a test installation', await paneel.locator('#formulier button[type=submit]').isEnabled());
 
-  await werker.evaluate((geheim) => chrome.storage.local.set({ testbeleid: { rol: 'leraar', lescode: geheim, lescodeAltijd: true } }), GEHEIM);
+  await werker.evaluate((geheim) => chrome.storage.local.set({ testbeleid: { rol: 'leraar', lescode: geheim, lesduur: 120, lescodeAltijd: true } }), GEHEIM);
   meld('teacher: AI is on', await wachtOp(async () => !(await regelsAan())));
   await paneel.goto(`chrome-extension://${id}/popup.html`);
-  await paneel.locator('#code').filter({ hasText: /\d{3} \d{3}/ }).waitFor({ timeout: 5000 });
-  meld('teacher pop-up: AI always on, with a lesson code', /altijd aan/.test(await paneel.locator('#kop').innerText()), await paneel.locator('#code').innerText());
+  const lescodePatroon = /^\d{3} \d{3} \d{3}$/;
+  await paneel.locator('#code').filter({ hasText: lescodePatroon }).waitFor({ timeout: 5000 });
+  meld('teacher pop-up: AI always on, with a nine-digit lesson code', /altijd aan/.test(await paneel.locator('#kop').innerText()));
+  const lesduurOpties = (pagina) => pagina.locator('#lesduur option').evaluateAll(opties => opties.map(optie => optie.value));
+  meld('teacher can choose 30, 60, 90 or 120 minutes', (await lesduurOpties(paneel)).join(',') === '30,60,90,120');
   antwoord = await ga('https://www.google.nl/search?q=schrijf+een+spreekbeurt&udm=50');
   meld('teacher: AI Mode stays open', udm(antwoord.url).includes('50'), antwoord.url);
 
-  // The board page: the teacher's button opens it, with the same code as the pop-up.
+  // Check a school's lower maximum and choose a duration in the teacher's normal UI.
+  await werker.evaluate((geheim) => chrome.storage.local.set({
+    testbeleid: { rol: 'leraar', lescode: geheim, lesduur: 60, lescodeAltijd: true },
+  }), GEHEIM);
   const knop = await context.newPage();
   await knop.goto(`chrome-extension://${id}/popup.html`);
-  await knop.locator('#bord').waitFor({ state: 'visible', timeout: 5000 });
+  await knop.locator('#code').filter({ hasText: lescodePatroon }).waitFor({ timeout: 5000 });
+  meld('teacher options respect a 60-minute school limit', (await lesduurOpties(knop)).join(',') === '30,60');
+  const codeVoorKeuze = await knop.locator('#code').innerText();
+  await knop.locator('#lesduur').selectOption('30');
+  await wachtOp(async () => (await knop.locator('#code').innerText()) !== codeVoorKeuze);
+  const inPopup = await knop.locator('#code').innerText();
+  meld('teacher choice updates the nine-digit lesson code', lescodePatroon.test(inPopup) && inPopup !== codeVoorKeuze);
+
   const [bord] = await Promise.all([context.waitForEvent('page'), knop.click('#bord')]);
   await bord.waitForLoadState();
-  meld('teacher pop-up: the button opens the board page', bord.url() === `chrome-extension://${id}/bord.html`, bord.url());
-  await bord.locator('#code-b').filter({ hasText: /^\d{3}$/ }).waitFor({ timeout: 5000 });
-  const opBord = (await bord.locator('#code-a').innerText()) + (await bord.locator('#code-b').innerText());
-  const inPopup = (await paneel.locator('#code').innerText()).replace(/\s/g, '');
-  meld('board page: the same lesson code as the pop-up', opBord === inPopup, opBord);
+  const bordAdres = new URL(bord.url());
+  meld('teacher pop-up: the button opens the board page with the selected duration',
+    bordAdres.pathname === '/bord.html' && bordAdres.hash === '#duur=30');
+  await bord.locator('#code-c').filter({ hasText: /^\d{3}$/ }).waitFor({ timeout: 5000 });
+  const cijfers = await bord.locator('#code > span').allTextContents();
+  const opBord = cijfers.join(' ');
+  meld('board page: the same lesson code as in the teacher pop-up', opBord === inPopup);
+  meld('board page: shows the selected lesson length', (await bord.locator('#duur').innerText()) === '30 minuten');
   await bord.screenshot({ path: join(uitvoer, 'bord.png') });
 
-  await werker.evaluate((geheim) => chrome.storage.local.set({ testbeleid: { stand: 'uit', lescode: geheim, lesduur: 30, lescodeAltijd: true } }), GEHEIM);
+  await werker.evaluate((geheim) => chrome.storage.local.set({ testbeleid: { stand: 'uit', lescode: geheim, lesduur: 60, lescodeAltijd: true } }), GEHEIM);
   meld('pupil: AI is off', await wachtOp(regelsAan));
   await bord.reload();
   await bord.locator('#anders').waitFor({ state: 'visible', timeout: 5000 });
@@ -212,14 +228,18 @@ try {
   if (!knop.isClosed()) await knop.close();
   await paneel.reload();
   await paneel.locator('#invoer').waitFor({ state: 'visible', timeout: 5000 });
-  const code = await paneel.evaluate(async (geheim) => (await (await import('./lescode.js')).huidigeCode(geheim, new Date())).code, GEHEIM);
-  await paneel.fill('#veld', code === '000000' ? '111111' : '000000');
+  await paneel.fill('#veld', '000 000 000');
   await paneel.click('#invoer button');
   await paneel.locator('#melding').filter({ hasText: /./ }).waitFor({ timeout: 5000 });
   meld('pupil: a wrong code is refused', /klopt niet/.test(await paneel.locator('#melding').innerText()) && (await regelsAan()));
-  await paneel.fill('#veld', `${code.slice(0, 3)} ${code.slice(3)}`);
+  await paneel.fill('#veld', opBord);
+  const voorLes = Date.now();
   await paneel.click('#invoer button');
-  meld('pupil: the right code opens AI', await wachtOp(async () => !(await regelsAan())));
+  meld('pupil: the code from the board opens AI', await wachtOp(async () => !(await regelsAan())));
+  const { ontgrendeldTot } = await werker.evaluate(() => chrome.storage.local.get('ontgrendeldTot'));
+  const dertigMinuten = 30 * 60 * 1000;
+  meld('pupil: AI is available for the selected 30 minutes',
+    ontgrendeldTot >= voorLes + dertigMinuten && ontgrendeldTot <= Date.now() + dertigMinuten);
   await paneel.locator('#stoppen').waitFor({ state: 'visible', timeout: 5000 });
   meld('pupil pop-up says until when', /AI staat aan tot \d\d:\d\d/.test(await paneel.locator('#kop').innerText()), await paneel.locator('#kop').innerText());
   antwoord = await ga('https://www.google.nl/search?q=schrijf+een+spreekbeurt&udm=50');

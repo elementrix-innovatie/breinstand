@@ -18,13 +18,16 @@
     .code { margin: 0; font: 700 34px/1.1 'Inter Display', Inter, system-ui, sans-serif; letter-spacing: .02em; font-variant-numeric: tabular-nums; }
     .klein { margin: 4px 0 0; font-size: 12px; line-height: 1.45; color: var(--muted); }
     label { display: block; margin-bottom: 6px; font-weight: 600; }
-    .rij { display: flex; gap: 8px; }
-    input { flex: 1; min-width: 0; height: 44px; padding: 0 10px; border: 1px solid var(--lijn); border-radius: 4px; background: #fff; color: var(--navy);
+    .rij { display: flex; gap: 8px; align-items: center; }
+    #lesduur { flex: none; box-sizing: border-box; width: auto; font-size: 16px; }
+    .code-groep { margin-top: 12px; }
+    button:disabled { opacity: .6; cursor: default; }
+    input, select { flex: 1; min-width: 0; height: 44px; padding: 0 10px; border: 1px solid var(--lijn); border-radius: 4px; background: #fff; color: var(--navy);
       font: 600 18px Inter, system-ui, sans-serif; letter-spacing: .08em; font-variant-numeric: tabular-nums; }
     button { height: 44px; padding: 0 14px; border: 0; border-radius: 4px; background: var(--blauw); color: #fff; font: 600 14px Inter, system-ui, sans-serif; cursor: pointer; }
     button.tweede { background: transparent; color: var(--navy); border: 1px solid var(--lijn); }
     button.breed { width: 100%; margin-top: 14px; }
-    input:focus-visible, button:focus-visible { outline: 2px solid var(--blauw); outline-offset: 2px; }
+    input:focus-visible, select:focus-visible, button:focus-visible { outline: 2px solid var(--blauw); outline-offset: 2px; }
     #melding { margin: 6px 0 0; font-size: 12px; color: var(--rood); }
     footer { display: flex; gap: 10px; align-items: center; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--lijn); font-size: 12px; line-height: 1.45; color: var(--muted); }
     footer svg { flex: none; width: 22px; height: 22px; }
@@ -37,8 +40,10 @@
     <p id="tekst"></p>
 
     <section id="leraar" class="blok" hidden>
-      <p class="label">Lescode</p>
-      <p id="code" class="code"></p>
+      <label for="lesduur">Hoe lang mag AI aanstaan?</label>
+      <select id="lesduur" aria-describedby="lesduur-grens"></select>
+      <p id="lesduur-grens" class="klein"></p>
+      <p id="code" class="code code-groep"></p>
       <p id="wisselt" class="klein"></p>
       <button type="button" id="bord" class="breed">Toon op het bord</button>
     </section>
@@ -46,7 +51,7 @@
     <form id="invoer" class="blok" hidden>
       <label for="veld">Lescode van je leraar</label>
       <div class="rij">
-        <input id="veld" inputmode="numeric" autocomplete="off" maxlength="7" aria-describedby="melding">
+        <input id="veld" inputmode="numeric" autocomplete="off" aria-describedby="melding">
         <button type="submit">AI aanzetten</button>
       </div>
       <p id="melding" role="status"></p>

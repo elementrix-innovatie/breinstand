@@ -55,11 +55,12 @@ test('a lesson code opens AI until the end time, and only while the school has a
   assert.equal(aiUit({ lescode: GEHEIM }, dinsdag(10, 30), 'morgen'), true);
 });
 
-test('lesson length is kept between 10 and 240 minutes', () => {
-  assert.equal(leesInstelling({}).lesduur, 60);
+test('an existing school limit is capped at 120 minutes', () => {
+  assert.equal(leesInstelling({}).lesduur, 120);
+  assert.equal(leesInstelling({}).standaardLesduur, 60);
   assert.equal(leesInstelling({ lesduur: 5 }).lesduur, 10);
-  assert.equal(leesInstelling({ lesduur: 600 }).lesduur, 240);
-  assert.equal(leesInstelling({ lesduur: '90' }).lesduur, 60);
+  assert.equal(leesInstelling({ lesduur: 600 }).lesduur, 120);
+  assert.equal(leesInstelling({ lesduur: '90' }).lesduur, 120);
 });
 
 test('a teacher is never blocked', () => {

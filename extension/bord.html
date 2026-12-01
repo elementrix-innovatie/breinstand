@@ -27,7 +27,7 @@
     h1 em { display: block; font-style: normal; color: var(--blauw); }
     .code { display: flex; gap: .32em; margin: clamp(20px, 4vh, 48px) 0 clamp(16px, 3vh, 32px);
       font: 700 min(23cqi, 30vh, 300px)/.92 'Inter Display', Inter, system-ui, sans-serif; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
-    /* Six digits and the gap are about 4 em wide, so 23cqi keeps the code inside its column at every screen size. */
+    .code:has(#code-c:not([hidden])) { font-size: min(15cqi, 25vh, 220px); }
     .uitleg { max-width: 40ch; margin: 0; font-size: clamp(18px, 1.7vw, 26px); line-height: 1.5; color: var(--papier); }
     .tijd { max-width: 560px; margin-top: clamp(20px, 4vh, 44px); }
     .spoor { height: 3px; background: var(--lijn); }
@@ -50,7 +50,7 @@
 
     <section class="inhoud" id="leraar" hidden aria-labelledby="titel">
       <h1 id="titel">Zet AI aan voor deze les.<em>Typ deze code in Breinstand.</em></h1>
-      <p class="code" id="code" aria-live="polite"><span id="code-a"></span><span id="code-b"></span></p>
+      <p class="code" id="code" aria-live="polite"><span id="code-a"></span> <span id="code-b"></span> <span id="code-c" hidden></span></p>
       <p class="uitleg">Klik bovenaan in Chrome op het icoon van Breinstand en typ de code. AI staat dan <span id="duur">60 minuten</span> aan. Daarna gaat AI vanzelf weer uit.</p>
       <div class="tijd">
         <div class="spoor"><div class="balk" id="balk"></div></div>

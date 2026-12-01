@@ -32,8 +32,8 @@
       "type": "string"
     },
     "lesduur": {
-      "title": "Lesduur in minuten",
-      "description": "Hoe lang AI aan blijft na een lescode. Standaard 60, minimaal 10, maximaal 240.",
+      "title": "Maximale lesduur in minuten",
+      "description": "Bovengrens voor de leraar (30, 60, 90 of 120 minuten). Zonder instelling is de bovengrens 120 minuten.",
       "type": "integer"
     },
     "tijdzone": {

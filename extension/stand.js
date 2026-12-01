@@ -4,7 +4,10 @@
 
 export const STANDEN = ['uit', 'begeleid', 'aan'];
 export const STANDAARD_TIJDZONE = 'Europe/Amsterdam';
-export const MAX_LESDUUR = 240;
+export const MIN_LESDUUR = 10;
+export const LESDUUR_KEUZES = Object.freeze([30, 60, 90, 120]);
+export const MAX_LESDUUR = LESDUUR_KEUZES.at(-1);
+export const STANDAARD_LESDUUR = 60;
 
 const DAGEN = ['ma', 'di', 'wo', 'do', 'vr', 'za', 'zo'];
 const ENGELSE_DAG = { Mon: 'ma', Tue: 'di', Wed: 'wo', Thu: 'do', Fri: 'vr', Sat: 'za', Sun: 'zo' };
@@ -73,11 +76,15 @@ export function leesInstelling(config) {
   const lescodeFout = !zin ? null : zin.length < 16 ? 'kort' : VOORBEELDZINNEN.includes(gewoon(zin)) ? 'voorbeeld' : null;
   const lescode = zin && !lescodeFout ? zin : null;
   const lescodeAltijd = config?._testinstallatie === true && config?.lescodeAltijd === true;
-  const lesduur = Number.isInteger(config?.lesduur) ? Math.min(Math.max(config.lesduur, 10), MAX_LESDUUR) : 60;
+  const ingesteldeLesduur = Number.isInteger(config?.lesduur)
+    ? Math.min(Math.max(config.lesduur, MIN_LESDUUR), MAX_LESDUUR)
+    : null;
+  const lesduur = ingesteldeLesduur ?? MAX_LESDUUR;
+  const standaardLesduur = ingesteldeLesduur ?? STANDAARD_LESDUUR;
   const lestijden = (Array.isArray(config?.lestijden) ? config.lestijden : [])
     .map((les) => ({ dag: les?.dag, van: minuten(les?.van), tot: minuten(les?.tot), tekst: `${les?.van}–${les?.tot}` }))
     .filter((les) => DAGEN.includes(les.dag) && les.van !== null && les.tot !== null && les.van < les.tot);
-  return { stand, rol, tijdzone, lescode, lescodeFout, lescodeAltijd, lesduur, lestijden };
+  return { stand, rol, tijdzone, lescode, lescodeFout, lescodeAltijd, lesduur, standaardLesduur, lestijden };
 }
 
 export function binnenLestijd(lestijden, nu, tijdzone = STANDAARD_TIJDZONE) {

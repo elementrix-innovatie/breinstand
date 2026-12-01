@@ -7,7 +7,7 @@ De teksten voor gebruikers zijn Nederlands. De uitleg over de toestemmingen is E
 
 ## Pakket
 
-Upload `dist/breinstand-0.9.0.zip` (maak hem opnieuw met `sh scripts/bouw.sh` als je iets hebt veranderd).
+Upload `dist/breinstand-0.10.0.zip` als update van het bestaande item (maak hem opnieuw met `sh scripts/bouw.sh` als je iets hebt veranderd).
 Het testpaneel zit er niet in.
 
 ## Tabblad "Store listing"
@@ -19,30 +19,26 @@ Het testpaneel zit er niet in.
 **Beschrijving** (plak deze tekst):
 
 ```
-Breinstand zet generatieve AI uit op de Chromebooks van leerlingen. De school bepaalt zelf wanneer AI wel mag.
+Brein aan. AI uit. Tot de leraar AI aanzet.
 
-Google laat scholen de AI-modus in Google Zoeken niet uitzetten. Breinstand doet dat wel. Leerlingen krijgen gewone zoekresultaten met links, zonder AI-overzicht. Bekende AI-chatbots zijn geblokkeerd, zoals ChatGPT, Gemini, Copilot en Perplexity. Bing en Brave Search ook, omdat die AI-antwoorden tonen die niet uit kunnen.
+Breinstand is een gratis Chrome-extensie voor scholen met beheerde Chromebooks. Als AI uitstaat, zoeken leerlingen in Google met gewone links, zonder AI-overzichten of AI-modus. Breinstand blokkeert ook bekende AI-chatbots, zoals ChatGPT, Gemini en Copilot.
 
-Voor wie
-Breinstand is voor scholen met Chromebooks die worden beheerd in de Google Admin-console. De beheerder installeert Breinstand in één keer voor alle Chromebooks van de leerlingen. Een leerling kan het niet uitzetten.
+De school kiest per leerlinggroep
+- AI uit. Dit is de standaard.
+- AI alleen tijdens vaste lestijden.
+- AI altijd aan.
+- Met een lescode kan de leraar AI ook voor één les toestaan.
 
-Wat de school kiest
-- Uit: geen AI in Google Zoeken en geen AI-chatbots. Dit is de standaard.
-- Begeleid: AI alleen tijdens vaste lestijden.
-- Aan: AI zoals de diensten het leveren.
-- Lescode: een leraar zet AI zelf aan voor de les. Met één klik staat de code groot op het digibord. Leerlingen typen de code over. Na de les gaat AI vanzelf weer uit. De lescode werkt alleen op schooldagen tussen 7.00 en 18.00 uur.
-- Leraren gebruiken AI altijd, zonder tijdslimiet.
+Zo werkt de lescode
+De leraar kiest 30, 60, 90 of 120 minuten, binnen het maximum dat de school instelt, en toont de code op het digibord. Leerlingen voeren de code één keer in. De gekozen duur gaat voor elke leerling in zodra die de code invoert. Daarna geldt de instelling van de school weer.
+
+Voor scholen met beheerde Chromebooks
+De beheerder installeert Breinstand via Google Admin. Een school kan met één testgroep beginnen. Breinstand werkt in Chrome. AI in andere apps of op websites buiten de blokkadelijst kan beschikbaar blijven.
 
 Privacy
-Breinstand leest geen pagina's en verstuurt niets. Op de Chromebook zelf bewaart het alleen tot hoe laat AI aanstaat en wanneer iemand een foute code typte. Er is geen account en geen server. Elementrix ontvangt geen gegevens van leerlingen of leraren.
+Breinstand werkt zonder eigen account of server. Het bewaart op de Chromebook tot wanneer AI tijdelijk aanstaat en wanneer een onjuiste code is ingevoerd. De extensie verstuurt die gegevens niet.
 
-Wat het niet doet
-Breinstand werkt op de Chromebooks van school. Het werkt niet op een telefoon of op een computer thuis. AI die in andere apps zit, houdt het niet tegen.
-
-Handleiding
-De handleiding voor de beheerder staat op github.com/elementrix-innovatie/breinstand. Daar staat ook de volledige code.
-
-Breinstand is gratis en gemaakt door Elementrix Innovatie. Vragen? Mail naar ties@elementrix.nl.
+Breinstand is een kosteloos initiatief van Elementrix Innovatie. Vragen of een handleiding nodig? Mail naar ties@elementrix.nl.
 ```
 
 **Categorie:** Education (Onderwijs)
@@ -55,7 +51,7 @@ Breinstand is gratis en gemaakt door Elementrix Innovatie. Vragen? Mail naar tie
   `schermafbeelding-4.png` (de lescode op het digibord) en `schermafbeelding-3.png` (de standen).
 - Kleine promotietegel van 440 × 280: `promotietegel-440x280.png`.
 
-**Website:** https://github.com/elementrix-innovatie/breinstand (de handleiding en de code; de website van Elementrix komt later)
+**Website:** gebruik https://apps.elementrix.nl/ zodra de Breinstand-website publiek bereikbaar is.
 
 **Supportadres:** ties@elementrix.nl
 
@@ -64,7 +60,7 @@ Breinstand is gratis en gemaakt door Elementrix Innovatie. Vragen? Mail naar tie
 **Single purpose description:**
 
 ```
-Breinstand lets a school turn off generative AI on pupils' managed Chromebooks: AI Mode and AI Overviews in Google Search, and well-known AI chatbot websites. The school chooses per organisational unit when AI is allowed (off, only during set lesson times, or on), and a teacher can switch AI on for one lesson with a lesson code.
+Breinstand lets a school turn off generative AI on pupils' managed Chromebooks: AI Mode and AI Overviews in Google Search, and well-known AI chatbot websites. The school chooses per organisational unit when AI is allowed (off, only during set lesson times, or on), and a teacher can enable AI for 30, 60, 90 or 120 minutes using a lesson code, up to the school's limit.
 ```
 
 **Permission justification** (één tekst per toestemming):
@@ -109,18 +105,12 @@ Breinstand lets a school turn off generative AI on pupils' managed Chromebooks: 
 Plak dit in het veld voor de controleurs:
 
 ```
-Breinstand is meant for school Chromebooks managed in the Google Admin console. The school sets its choice through
-chrome.storage.managed (see extension/schema.json). Without any policy the extension uses its safe default: AI off.
-No account or login is needed to test it.
-
-1. Install the extension and search https://www.google.com/search?q=volcano : the search lands on Google's own
-   "Web" results (udm=14), without AI Overviews.
-2. Open https://www.google.com/search?q=volcano&udm=50 (AI Mode): it also lands on the Web results.
-3. Open https://chatgpt.com : the page is blocked by a declarativeNetRequest rule.
-4. Click the extension icon: the pop-up explains that AI is off.
-
-Teacher mode and the lesson code need a policy from the admin; the guide in the source repository explains them:
-https://github.com/elementrix-innovatie/breinstand
+Install Breinstand. No login or policy is needed to test the default (AI off).
+1. Search Google for "volcano": results open in Web mode (udm=14), without AI Overviews.
+2. Open https://www.google.com/search?q=volcano&udm=50: it opens in Web mode too.
+3. Open https://chatgpt.com: it is blocked.
+4. Open the popup: it says "AI staat uit".
+Teacher mode and lesson codes require managed Google Admin policy. Guide: https://apps.elementrix.nl/breinstand/handleiding.html
 ```
 
 Klik daarna rechtsboven op **Submit for review**.

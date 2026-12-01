@@ -96,6 +96,49 @@ test("the teacher's code opens AI for the lesson length, then it closes by itsel
   assert.ok(blokkeert(api), 'closed after 45 minutes');
 });
 
+test('a teacher-selected duration determines when the restrictions return', async () => {
+  const api = nepChrome({ lescode: GEHEIM, lesduur: 60 });
+  const { code } = await huidigeCode(GEHEIM, dinsdag(10), 30);
+  assert.match(code, /^\d{9}$/);
+  assert.equal((await ontgrendel(api, code.match(/.{3}/g).join(' '), dinsdag(10, 1))).ok, true);
+  await pasToe(api, dinsdag(10, 30));
+  assert.ok(vrij(api));
+  await pasToe(api, dinsdag(10, 31));
+  assert.ok(blokkeert(api));
+});
+
+test('a signed duration respects the school maximum and the fixed half-hour choices', async () => {
+  const api = nepChrome({ lescode: GEHEIM, lesduur: 60 });
+  await pasToe(api, dinsdag(10));
+  const { code } = await huidigeCode(GEHEIM, dinsdag(10), 30);
+  assert.equal((await ontgrendel(api, `060${code.slice(3)}`, dinsdag(10))).ok, false);
+  const { code: teLang } = await huidigeCode(GEHEIM, dinsdag(10), 90);
+  assert.equal((await ontgrendel(api, teLang, dinsdag(10))).ok, false);
+  const { code: geenKeuze } = await huidigeCode(GEHEIM, dinsdag(10), 45);
+  assert.equal((await ontgrendel(api, geenKeuze, dinsdag(10))).ok, false);
+  assert.equal((await ontgrendel(api, code, dinsdag(10, 21))).ok, false);
+  assert.ok(blokkeert(api));
+});
+
+test('the previous code still defaults to one hour and a selected two-hour code is accepted', async () => {
+  const api = nepChrome({ lescode: GEHEIM });
+  const nu = dinsdag(10);
+  const { code: oud } = await huidigeCode(GEHEIM, nu);
+  assert.equal((await ontgrendel(api, oud, nu)).ok, true);
+  assert.equal(api.staat.lokaal.ontgrendeldTot, dinsdag(11).getTime());
+  const { code: nieuw } = await huidigeCode(GEHEIM, nu, 120);
+  assert.equal((await ontgrendel(api, nieuw, nu)).ok, true);
+  assert.equal(api.staat.lokaal.ontgrendeldTot, dinsdag(12).getTime());
+});
+
+test('an old session with over two hours left is cleared and does not reopen later', async () => {
+  const api = nepChrome({ lescode: GEHEIM }, { lokaal: { ontgrendeldTot: dinsdag(13).getTime() } });
+  await pasToe(api, dinsdag(10));
+  assert.ok(blokkeert(api));
+  await pasToe(api, dinsdag(11, 5));
+  assert.ok(blokkeert(api));
+});
+
 test('a pupil can end the lesson early', async () => {
   const api = nepChrome({ lescode: GEHEIM });
   const { code } = await huidigeCode(GEHEIM, dinsdag(10));
