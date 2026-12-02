@@ -2,7 +2,7 @@
 
 Een gratis Chrome-extensie van Elementrix Innovatie voor beheerde schoolchromebooks. Zij zet de AI-modus en de AI-overzichten in Google Zoeken uit, blokkeert bekende AI-chatbots en stuurt DuckDuckGo naar zijn versie zonder AI. De school kiest per organisatie-eenheid de stand `uit` (standaard), `begeleid` (alleen tijdens lestijden) of `aan`.
 
-De handleiding voor scholen staat in [HANDLEIDING.md](HANDLEIDING.md).
+Lees de [handleiding op GitHub](HANDLEIDING.md) of [download de PDF](https://apps.elementrix.nl/breinstand/handleiding.pdf).
 
 ## Hoe een school-Chromebook werkt
 
@@ -60,7 +60,7 @@ Wat Breinstand toevoegt: google.nl en google.be, AI-modus en AI-overzicht samen,
 
 ## Verspreiden
 
-Besluit (28 november 2026): de Chrome Web Store, **niet-vermeld** (unlisted), met Elementrix als geverifieerde uitgever. Breinstand is dan niet te vinden via zoeken; een school krijgt de ID en de link na het aanmelden op innovatie.elementrix.nl/breinstand/. De beheerder voegt Breinstand toe via de ID en kiest *Afgedwongen installeren*. Google controleert elke versie, en updates gaan vanzelf. Geforceerde installatie werkt ook als de Web Store voor leerlingen uit staat. Openbaar maken kan later, als bereik belangrijker wordt dan de lijst.
+Besluit (28 november 2026): de Chrome Web Store, **niet-vermeld** (unlisted), met Elementrix als geverifieerde uitgever. Scholen vinden de link naar de extensie en de handleiding op [apps.elementrix.nl](https://apps.elementrix.nl/). De beheerder voegt Breinstand toe via de ID en kiest *Afgedwongen installeren*. Google controleert elke versie, en updates gaan vanzelf. Geforceerde installatie werkt ook als de Web Store voor leerlingen uit staat. Openbaar maken kan later, als bereik belangrijker wordt dan de lijst.
 
 Zelf hosten (een `.crx` met `update.xml`, zoals `condonb-pps` doet) kan ook, maar het is niet aan te raden. De beheerder moet dan een extra adres invullen. Er is geen controle door Google. En Chromium kent een melding dat geforceerde, zelf gehoste extensies soms niet installeren (issue 331061788).
 
@@ -85,10 +85,10 @@ De [veiligheidscontrole voor 0.10.0](security_best_practices_report.md) beschrij
 
 ## In de Chrome Web Store
 
-Gepubliceerd op 30 november 2026, niet-vermeld, versie 0.9.0. ID: `jdmgmmihbnijceokdbjjpjpkpghblaae`. Link: https://chromewebstore.google.com/detail/jdmgmmihbnijceokdbjjpjpkpghblaae
-Het pakket dat Google uitlevert is op die dag vergeleken met `dist/breinstand-0.9.0.zip`: gelijk, op het door Google toegevoegde `update_url` na.
+Versie 0.10.0 is sinds 2 december 2026 beschikbaar in de Chrome Web Store. ID: `jdmgmmihbnijceokdbjjpjpkpghblaae`. Link: https://chromewebstore.google.com/detail/jdmgmmihbnijceokdbjjpjpkpghblaae
+De eerste versie, 0.9.0, verscheen op 30 november 2026. Het toen uitgeleverde pakket kwam overeen met `dist/breinstand-0.9.0.zip`, op de door Google toegevoegde `update_url` na.
 
-Versie 0.10.0 voegt de lesduurkeuze voor leraren toe. Gebruik `dist/breinstand-0.10.0.zip` als update van hetzelfde item in het Chrome Developer Dashboard.
+Vanaf 0.10.0 kiezen leraren 30, 60, 90 of 120 minuten binnen de bovengrens van de school. Het lokale productiepakket is `dist/breinstand-0.10.0.zip`.
 
 ## Nog open
 

@@ -143,7 +143,7 @@ Nee. Als Breinstand via de Chrome Web Store is geïnstalleerd, haalt Chrome gepu
 
 ## Bijlage 1: de lescode (niet verplicht)
 
-De beheerder stelt de lescode eenmalig in voor de leraren- en leerlinggroepen. De instellingenpagina kan de beleidsblokken maken die de beheerder in Google Admin plakt. Open die pagina pas opnieuw als je bijvoorbeeld het rooster, de maximale lesduur of de geheime zin wilt wijzigen.
+De beheerder stelt de lescode eenmalig in voor de leraren- en leerlinggroepen. Op de [instellingenpagina](https://apps.elementrix.nl/instellingen) maakt de beheerder de beleidsblokken om in Google Admin te plakken. Open die pagina pas opnieuw als je bijvoorbeeld het rooster, de maximale lesduur of de geheime zin wilt wijzigen.
 
 In de klas gebruiken leraren en leerlingen alleen de extensie. Voor de instelbare lesduur hebben beide Breinstand 0.10.0 of nieuwer nodig.
 
